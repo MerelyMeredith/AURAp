@@ -48,8 +48,14 @@ default aula_inspeccion_david = False
 init python:
     # 192x108 celdas (1920x1080 px)
     renpy.image("bg patio_escuela", Solid("#1e293b", xsize=1920, ysize=1080))
-    renpy.image("bg aula_clases", Solid("#0f172a", xsize=1920, ysize=1080))
     renpy.image("bg consultorio", Solid("#0a0f1d", xsize=1920, ysize=1080))
+
+## Aula de Clases: Imagen fotográfica / pixel art oficial (384x216 escalada 5x con nearest filter a 1920x1080)
+image bg aula_clases:
+    "images/aula_clases.png"
+    nearest True
+    subpixel False
+    zoom 5.0
 
 
 ## ----------------------------------------------------------------------------
@@ -194,11 +200,8 @@ screen aula_exploration():
     tag exploration
     modal True
 
-    # 1. Fondo de aula dividido en cuadrícula
-    # Pared del aula: 192x50 celdas (1920x500 px) en gx=0, gy=0
-    add Solid("#1e293b", xsize=1920, ysize=500) pos (0, 0)
-    # Suelo del aula: 192x58 celdas (1920x580 px) en gx=0, gy=50
-    add Solid("#334155", xsize=1920, ysize=580) pos (0, 500)
+    # 1. Fondo fotográfico / pixel-art real del aula de clases (384x216 escalado 5x a 1920x1080)
+    add "bg aula_clases" pos (0, 0)
 
     # 2. Encabezado de Orientación (gx=16, gy=4, gw=160, gh=7) -> (160, 40, 1600, 70)
     frame:
@@ -224,8 +227,8 @@ screen aula_exploration():
         pos (660, 140)
         xsize 600
         ysize 260
-        background Solid("#064e3b")
-        hover_background Solid("#047857")
+        background Solid("#064e3b88")
+        hover_background Solid("#047857cc")
         at hotspot_pulse
         tooltip "Pizarrón del salón: 'Tarea de Matemáticas - Ecuaciones y Gráficas'"
         action Show("modal_inspeccion_objeto", objeto="pizarron")
@@ -248,8 +251,8 @@ screen aula_exploration():
         pos (480, 480)
         xsize 280
         ysize 240
-        background Solid("#1e3a8a")
-        hover_background Solid("#2563eb")
+        background Solid("#1e3a8a88")
+        hover_background Solid("#2563ebcc")
         at hotspot_pulse
         tooltip "Tu pupitre asignado. Haz clic para colocar tu mochila y sentarte."
         action [
@@ -279,8 +282,8 @@ screen aula_exploration():
         pos (1160, 480)
         xsize 280
         ysize 240
-        background Solid("#312e81")
-        hover_background Solid("#4338ca")
+        background Solid("#312e8188")
+        hover_background Solid("#4338cacc")
         at hotspot_pulse
         tooltip "El pupitre de enfrente donde se sienta tu amigo David."
         action Show("modal_inspeccion_objeto", objeto="pupitre_david")

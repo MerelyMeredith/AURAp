@@ -122,7 +122,7 @@ label iniciar_bloque_1_s1:
     # Entrada de Ygritte con salto anime y destellos
     show ygritte energica at grid_pos_center, anime_hop
     show anime_sparkles:
-        pos (940, 240)
+        pos (580, 220)
     ygritte "¡Qué onda! Qué bueno que te conectas. Este espacio es para que tengas herramientas cuando sientas que el mundo te sobrepasa."
 
     show ygritte sonriendo
@@ -146,7 +146,7 @@ label iniciar_bloque_1_s1:
     # Retorno tras la respiración
     show ygritte sonriendo at grid_pos_center, anime_hop
     show anime_sparkles:
-        pos (940, 240)
+        pos (580, 220)
     ygritte "¡Bien hecho, [active_patient.name]! Si quieres relajarte al 100 por ciento, te recomiendo repetir este ciclo cuando te sientas presionado."
     ygritte "¡Acompáñame a la última actividad de la sesión!"
 

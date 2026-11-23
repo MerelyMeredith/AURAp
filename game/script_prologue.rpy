@@ -75,7 +75,7 @@ label sesion_0_encuentro_david:
 
     show david preocupado at anime_nervous_sway
     show anime_sweatdrop:
-        pos (940, 220)
+        pos (620, 220)
 
     # Cronómetro invisible de telemetría
     $ telemetria.iniciar_cronometro(
@@ -98,7 +98,7 @@ label sesion_0_encuentro_david:
             )
             show david sorprendido at anime_hop
             show anime_sparkles:
-                pos (940, 220)
+                pos (620, 220)
             david "¡Qué crack! Ojalá a mí se me diera tan fácil... Me costó un montón entender las fórmulas."
 
         # Opción 2: Asertiva, Cooperativa y Pro-social (Búsqueda de Ayuda)
@@ -113,7 +113,7 @@ label sesion_0_encuentro_david:
             )
             show david aliviado at anime_hop
             show anime_exclamation:
-                pos (940, 190)
+                pos (620, 190)
             david "Buena idea. A mí también me dio pena preguntar ayer, pero si tú vas, me acerco contigo."
 
         # Opción 3: Evitativa / Riesgo
@@ -126,11 +126,11 @@ label sesion_0_encuentro_david:
                 agresividad=+1,
                 is_risk=True
             )
-            show david sorprendido at grid_david_front, anime_shock
+            show david sorprendido at anime_shock
             show anime_sweatdrop:
-                pos (940, 220)
+                pos (620, 220)
             show anime_exclamation:
-                pos (940, 190)
+                pos (620, 190)
             david "¡¿Cómo que no te acordabas?! Oye, no te descuides... sabes que me preocupas, ¿va?"
 
     # Diálogo de cierre de David según la referencia de Sprint 1
