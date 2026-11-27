@@ -34,7 +34,7 @@ label iniciar_bloque_1_s1:
 
     show geo sonriendo at grid_pos_center, anime_pop_in
     show anime_sparkles:
-        pos (940, 240)
+        pos (620, 220)
     geo "¡Hola, [active_patient.name]! Te damos la más cordial bienvenida a AURA plus (+)."
     geo "Este es un programa digital de acompañamiento preventivo para el riesgo suicida en adolescentes, diseñado para fortalecer tu bienestar y potenciar tus virtudes."
 
@@ -64,7 +64,7 @@ label iniciar_bloque_1_s1:
 
     show geo sonriendo at anime_hop
     show anime_sparkles:
-        pos (940, 240)
+        pos (620, 220)
     geo "¡Excelente! Tu tarjeta ya forma parte del mural de nuestro grupo."
 
     # -------------------------------------------------------------------------
@@ -104,7 +104,7 @@ label iniciar_bloque_1_s1:
 
     show geo sonriendo at anime_hop
     show anime_sparkles:
-        pos (940, 240)
+        pos (620, 220)
     geo "¡Tu compromiso digital ha quedado firmado! El respeto mutuo y la confidencialidad son nuestra base."
 
     # -------------------------------------------------------------------------
@@ -167,7 +167,7 @@ label iniciar_bloque_1_s1:
     # -------------------------------------------------------------------------
     show geo sonriendo at anime_hop
     show anime_sparkles:
-        pos (940, 240)
+        pos (620, 220)
     geo "¡Excelente trabajo! Has completado exitosamente la primera sesión del programa AURA+."
     geo "Tus frases quedarán guardadas en tu urna digital para leerlas durante la semana."
     geo "Nos vemos en la sesión 2 para seguir fortaleciendo tu bienestar y tus herramientas de afrontamiento."

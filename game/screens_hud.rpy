@@ -8,6 +8,18 @@
 
 init offset = -1
 
+style hud_nav_text is gui_text:
+    font gui.interface_text_font
+
+style hud_nav_button_text is gui_button_text:
+    font gui.interface_text_font
+
+style modal_confirm_text is gui_text:
+    font gui.interface_text_font
+
+style modal_confirm_button_text is gui_button_text:
+    font gui.interface_text_font
+
 ## ----------------------------------------------------------------------------
 ## 1. PANTALLA HUD: BOTÓN ATRÁS PERMANENTE
 ## ----------------------------------------------------------------------------
@@ -15,6 +27,7 @@ init offset = -1
 ## gx=4, gy=4, gw=18, gh=5 -> pos (40, 40), xsize 180, ysize 50
 screen hud_boton_atras():
     zorder 90
+    style_prefix "hud_nav"
 
     button:
         pos (40, 40)
@@ -45,6 +58,7 @@ screen hud_boton_atras():
 screen modal_confirmar_regreso_bloques():
     modal True
     zorder 105
+    style_prefix "modal_confirm"
 
     add Solid("#000000cc")
 

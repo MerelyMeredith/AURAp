@@ -185,15 +185,17 @@ screen input(prompt):
             text prompt style "input_prompt"
             input id "input"
 
-style input_prompt is default
+style input_prompt is gui_text
 
 style input_prompt:
     xalign gui.dialogue_text_xalign
+    font gui.interface_text_font
     properties gui.text_properties("input_prompt")
 
 style input:
     xalign gui.dialogue_text_xalign
     xmaximum gui.dialogue_width
+    font gui.interface_text_font
 
 
 ## Choice screen ###############################################################

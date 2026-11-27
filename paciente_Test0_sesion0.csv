@@ -1,5 +1,5 @@
 ﻿PROGRAMA AURA+ | REPORTE PSICOMÉTRICO DE SESIÓN CLÍNICA
-Fecha y Hora de Cierre;2026-11-22 21:41:45
+Fecha y Hora de Cierre;2026-11-26 17:32:04
 ID Paciente;PAC-0001
 Nombre del Paciente;Test0
 Número de Sesión;0
@@ -12,7 +12,7 @@ Agresividad;1;Reactividad impulsiva, confrontación u hostilidad
 Contador de Riesgo / Fallos;1;Decisiones de riesgo emocional o vulnerabilidad
 
 Timestamp;ID Decisión;Contexto / Pregunta;Opción Seleccionada;Delta Asertividad;Delta Amabilidad;Delta Evitación;Delta Agresividad;Riesgo / Fallo;Tiempo de Respuesta (Segundos)
-2026-11-22 21:41:40;S0_DEC_DAVID_TAREA;David pregunta qué tal fue con la tarea de matemáticas y si se realizó.;¿Había tarea? No recuerdo que haya dejado;0;0;3;1;SÍ (ALERTA);5.19
+2026-11-26 17:32:01;S0_DEC_DAVID_TAREA;David pregunta qué tal fue con la tarea de matemáticas y si se realizó.;¿Había tarea? No recuerdo que haya dejado;0;0;3;1;SÍ (ALERTA);2.10
 
 Total de Decisiones Evaluadas;1
-Tiempo Medio de Respuesta (segundos);5.19
+Tiempo Medio de Respuesta (segundos);2.1

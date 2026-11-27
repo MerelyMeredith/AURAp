@@ -50,7 +50,14 @@ init python:
     renpy.image("bg patio_escuela", Solid("#1e293b", xsize=1920, ysize=1080))
     renpy.image("bg consultorio", Solid("#0a0f1d", xsize=1920, ysize=1080))
 
-## Aula de Clases: Imagen fotográfica / pixel art oficial (384x216 escalada 5x con nearest filter a 1920x1080)
+## Aula de Clases: Fondo dedicado para la exploración Point and Click (384x216 escalada 5x)
+image bg aula_clases_pointandclick:
+    "images/aula_clases_pointandclick.png"
+    nearest True
+    subpixel False
+    zoom 5.0
+
+## Aula de Clases: Fondo regular para diálogos y narrativa estándar (384x216 escalada 5x con nearest filter a 1920x1080)
 image bg aula_clases:
     "images/aula_clases.png"
     nearest True
@@ -200,8 +207,8 @@ screen aula_exploration():
     tag exploration
     modal True
 
-    # 1. Fondo fotográfico / pixel-art real del aula de clases (384x216 escalado 5x a 1920x1080)
-    add "bg aula_clases" pos (0, 0)
+    # 1. Fondo fotográfico / pixel-art dedicado al Point and Click (384x216 escalado 5x a 1920x1080)
+    add "bg aula_clases_pointandclick" pos (0, 0)
 
     # 2. Encabezado de Orientación (gx=16, gy=4, gw=160, gh=7) -> (160, 40, 1600, 70)
     frame:

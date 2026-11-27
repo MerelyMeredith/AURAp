@@ -54,12 +54,12 @@ label iniciar_bloque_prologo_s0:
 ## TRANSICIÓN AL SALÓN DE CLASES
 ## ----------------------------------------------------------------------------
 label transicion_entrada_aula:
-    scene bg aula_clases with fade
+    scene bg aula_clases_pointandclick with fade
 
     narrator "Cruzas la puerta y entras al salón de clases. Varios alumnos conversan en sus lugares."
     narrator "Dirígete a tu pupitre brillante para colocar tu mochila y tomar asiento antes de que llegue el profesor."
 
-    # Pantalla Point-and-Click del salón de clases
+    # Pantalla Point-and-Click del salón de clases (usa fondo dedicado)
     call screen aula_exploration
 
 
@@ -67,6 +67,8 @@ label transicion_entrada_aula:
 ## ENCUENTRO CON DAVID: DECISIÓN CRÍTICA CON TELEMETRÍA (FIN DEL PRÓLOGO)
 ## ----------------------------------------------------------------------------
 label sesion_0_encuentro_david:
+    # Transición al fondo regular del aula para el resto de los diálogos
+    scene bg aula_clases with dissolve
     narrator "Dejas tu mochila en el asiento y te sientas en tu lugar."
     narrator "En ese instante, David se acerca, se da la vuelta y se sienta en el pupitre que está al frente tuyo."
 

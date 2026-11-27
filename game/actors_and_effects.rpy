@@ -188,33 +188,26 @@ image anime_sparkles:
 ## y aceptan sustitución directa con sprites PNG finales.
 
 # ==================== GEO (GUÍA INSTITUCIONAL / ANALÍTICO) ====================
-image geo neutral = Composite(
-    (1920, 1080),
-    (720, 220), Solid("#0f766e", xsize=480, ysize=860),                     # Traje / Silueta
-    (780, 280), Solid("#14b8a6", xsize=360, ysize=260),                   # Rostro sereno
-    (820, 580), Text("GEO: Neutral\n(Analítico y sereno)", size=22, color="#ffffff")
-)
+# Utiliza los archivos PNG reales ubicados en game/images/geo/
+image geo neutral:
+    "images/geo/geo_neutral.png"
+    nearest True
+    subpixel False
 
-image geo sonriendo = Composite(
-    (1920, 1080),
-    (720, 220), Solid("#0f766e", xsize=480, ysize=860),
-    (780, 280), Solid("#2dd4bf", xsize=360, ysize=260),                   # Iluminación de alegría
-    (820, 580), Text("GEO: Sonriendo\n(Cálido y receptor)", size=22, color="#ffffff")
-)
+image geo sonriendo:
+    "images/geo/geo_sonriendo.png"
+    nearest True
+    subpixel False
 
-image geo explicativo = Composite(
-    (1920, 1080),
-    (720, 220), Solid("#0f766e", xsize=480, ysize=860),
-    (780, 280), Solid("#5eead4", xsize=360, ysize=260),                   # Foco mental
-    (820, 580), Text("GEO: Explicativo\n(Paso a paso)", size=22, color="#ffffff")
-)
+image geo explicativo:
+    "images/geo/geo_explicativo.png"
+    nearest True
+    subpixel False
 
-image geo alentador = Composite(
-    (1920, 1080),
-    (720, 220), Solid("#115e59", xsize=480, ysize=860),
-    (780, 280), Solid("#2dd4bf", xsize=360, ysize=260),
-    (820, 580), Text("GEO: Alentador\n(Inspirador)", size=22, color="#ffffff")
-)
+image geo alentador:
+    "images/geo/geo_alentador.png"
+    nearest True
+    subpixel False
 
 # ==================== DAVID (EL AMIGO CERCANO / COMPAÑERO) ====================
 # Utiliza los archivos PNG reales ubicados en game/images/david/

@@ -74,11 +74,21 @@ init -2 python:
 ## ----------------------------------------------------------------------------
 ## 3. PANTALLA: TECLADO NUMÉRICO MODAL (KEYPAD DEL TERAPEUTA)
 ## ----------------------------------------------------------------------------
+style therapist_keypad_text is gui_text:
+    font gui.interface_text_font
+
+style therapist_keypad_button_text is gui_button_text:
+    font gui.interface_text_font
+
+style therapist_keypad_label_text is gui_label_text:
+    font gui.interface_text_font
+
 ## Esta pantalla modal se superpone antes de crear un nuevo paciente o cargar uno.
 ## Recibe como parámetro la acción a ejecutar si la validación es exitosa.
 screen therapist_keypad_modal(success_action):
     modal True
     zorder 100
+    style_prefix "therapist_keypad"
 
     # Atajos de teclado físico para mayor comodidad del terapeuta
     key "K_RETURN" action Function(submit_therapist_pin, success_action)

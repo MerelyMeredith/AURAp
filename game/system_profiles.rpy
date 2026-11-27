@@ -126,9 +126,22 @@ default temp_selected_gender = "chico"
 ## ----------------------------------------------------------------------------
 ## 3. PANTALLA: MENÚ PRINCIPAL PERSONALIZADO (REEMPLAZO DE MAIN_MENU)
 ## ----------------------------------------------------------------------------
+style aura_main_menu_text is gui_text:
+    font gui.interface_text_font
+
+style aura_main_menu_button_text is gui_button_text:
+    font gui.interface_text_font
+
+style patient_manager_text is gui_text:
+    font gui.interface_text_font
+
+style patient_manager_button_text is gui_button_text:
+    font gui.interface_text_font
+
 ## Esta pantalla sustituye por completo la pantalla main_menu original de Ren'Py.
 screen main_menu():
     tag menu
+    style_prefix "aura_main_menu"
 
     # Fondo clínico oscuro de AURA+
     add Solid("#0b1120")
@@ -217,6 +230,7 @@ screen main_menu():
 screen patient_manager_screen():
     tag menu
     modal True
+    style_prefix "patient_manager"
 
     add Solid("#070d19")
 

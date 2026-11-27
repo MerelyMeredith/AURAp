@@ -10,9 +10,19 @@
 
 init offset = -1
 
+style block_selector_text is gui_text:
+    font gui.interface_text_font
+
+style block_selector_button_text is gui_button_text:
+    font gui.interface_text_font
+
+style block_selector_label_text is gui_label_text:
+    font gui.interface_text_font
+
 screen block_selector_screen():
     tag menu
     modal True
+    style_prefix "block_selector"
 
     # Fondo clínico oscuro
     add Solid("#090f1d", xsize=1920, ysize=1080)
