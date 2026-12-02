@@ -2,10 +2,14 @@
 ## AURA+ | SELECTOR DE BLOQUES Y SESIONES CLÍNICAS (CUADRÍCULA 192x108)
 ## ============================================================================
 ## Esta pantalla permite al profesional y al paciente seleccionar libremente
-## qué bloque o sesión trabajar:
+## qué bloque o sesión trabajar del programa AURA+:
 ## - PRÓLOGO: S0 Entrenamiento para la Interacción en el Software
 ## - BLOQUE 1: S1 Introducción al Programa AURA+ y Regulación Emocional
-## - BLOQUES FUTUROS: S2 a S13 (Prevención, Asertividad, Acoso Escolar)
+## - BLOQUE 2: S2 Fortaleciendo el Optimismo y la Línea de Vida Positiva
+## - BLOQUE 3: S3 Autoaceptación y el Reflejo en el Espejo
+## - BLOQUE 4: S4 Mi Prioridad Hoy (Cumplimiento de Metas)
+## - BLOQUE 5: S5 Giro de 180 Grados (Crecimiento Personal)
+## - BLOQUE 6: S6 Control Emocional (Mis Gustos al Rescate y Goce)
 ## ============================================================================
 
 init offset = -1
@@ -78,190 +82,441 @@ screen block_selector_screen():
                     bold True
                     color "#ffffff"
 
-    # 2. Encabezado Central (gx=16, gy=14, gw=160, gh=6) -> (160, 140, 1600, 60)
+    # 2. Encabezado Central (gx=16, gy=14, gw=160, gh=6) -> (160, 135, 1600, 60)
     vbox:
-        pos (160, 140)
+        pos (160, 135)
         xsize 1600
-        spacing 6
+        spacing 4
 
         text "SELECTOR DE BLOQUES Y MÓDULOS DE ACOMPAÑAMIENTO":
-            size 28
+            size 26
             bold True
             color "#f8fafc"
             xalign 0.5
 
-        text "Elige el bloque de trabajo asignado por el terapeuta para comenzar la sesión:":
-            size 16
+        text "Desliza horizontalmente para seleccionar el bloque asignado por el profesional de salud:":
+            size 15
             color "#94a3b8"
             xalign 0.5
 
-    # 3. Contenedor de Tarjetas de Bloques en Cuadrícula 192x108
-    # Fila de tarjetas: y=230, altura=580
-    hbox:
-        pos (100, 230)
-        spacing 40
+    # 3. Viewport Horizontal con Tarjetas de los Bloques (S0 a S6)
+    # Cuadrícula 192x108: gx=6, gy=21, gw=180, gh=72 -> pos (60, 210), xsize 1800, ysize 720
+    frame:
+        pos (60, 210)
+        xsize 1800
+        ysize 720
+        background None
+        padding (0, 0)
 
-        # ---------------------------------------------------------------------
-        # TARJETA 1: PRÓLOGO (S0 ENTRENAMIENTO EN EL SOFTWARE)
-        # ---------------------------------------------------------------------
-        # Tamaño: gx=40, gy=58 -> 400x580 px
-        frame:
-            xsize 400
-            ysize 580
-            background Solid("#111827")
-            padding (25, 25)
+        viewport:
+            scrollbars "horizontal"
+            mousewheel True
+            draggable True
+            pagekeys True
+            side_xalign 0.5
 
-            vbox:
-                spacing 16
-                align (0.5, 0.0)
+            hbox:
+                spacing 25
+                xoffset 15
 
-                # Icono y Etiqueta
-                text "🎮 PRÓLOGO":
-                    size 22
-                    bold True
-                    color "#38bdf8"
-                    xalign 0.5
-
-                text "S0: Entrenamiento de Interacción":
-                    size 18
-                    bold True
-                    color "#f1f5f9"
-                    xalign 0.5
-                    text_align 0.5
-
-                add Solid("#1f2937", xsize=350, ysize=4) xalign 0.5
-
-                text "Aprende a navegar en Point-and-Click sin teclado. Explora el patio de la escuela, entra a tu salón de clases y responde al dilema con tu amigo David sobre la tarea de matemáticas.":
-                    size 15
-                    color "#cbd5e1"
-                    justify True
-
-                vbox:
-                    spacing 6
-                    text "✦ Modos: Point-and-Click" size 13 color "#2dd4bf"
-                    text "✦ Decisión: Amigo David" size 13 color "#60a5fa"
-                    text "✦ Telemetría: Latencia y Asertividad" size 13 color "#a78bfa"
-
-                null ysize 20
-
-                button:
-                    xsize 320
-                    ysize 56
-                    xalign 0.5
-                    background Solid("#0284c7")
-                    hover_background Solid("#38bdf8")
-                    action [
-                        Hide("block_selector_screen"),
-                        Jump("iniciar_bloque_prologo_s0")
-                    ]
-                    text "Iniciar Prólogo (S0)":
-                        align (0.5, 0.5)
-                        size 17
-                        bold True
-                        color "#ffffff"
-
-        # ---------------------------------------------------------------------
-        # TARJETA 2: BLOQUE 1 (S1 INTRODUCCIÓN A AURA+)
-        # ---------------------------------------------------------------------
-        # Tamaño: gx=40, gy=58 -> 400x580 px
-        frame:
-            xsize 400
-            ysize 580
-            background Solid("#111827")
-            padding (25, 25)
-
-            vbox:
-                spacing 16
-                align (0.5, 0.0)
-
-                text "🌱 BLOQUE 1":
-                    size 22
-                    bold True
-                    color "#10b981"
-                    xalign 0.5
-
-                text "S1: Introducción a AURA+":
-                    size 18
-                    bold True
-                    color "#f1f5f9"
-                    xalign 0.5
-                    text_align 0.5
-
-                add Solid("#1f2937", xsize=350, ysize=4) xalign 0.5
-
-                text "Conoce a Geo, crea tu tarjeta digital de presentación, elige tus metas y firma los compromisos del grupo. Practica la Respiración en Cuadro (4x4) con Ygritte y guarda tus frases positivas.":
-                    size 15
-                    color "#cbd5e1"
-                    justify True
-
-                vbox:
-                    spacing 6
-                    text "✦ Guía: Geo y los 3 Ejes Positivos" size 13 color "#2dd4bf"
-                    text "✦ Regulación: Respiración 4x4 (Ygritte)" size 13 color "#a855f7"
-                    text "✦ Cierre: Urna de Pensamientos" size 13 color "#facc15"
-
-                null ysize 20
-
-                button:
-                    xsize 320
-                    ysize 56
-                    xalign 0.5
-                    background Solid("#059669")
-                    hover_background Solid("#10b981")
-                    action [
-                        Hide("block_selector_screen"),
-                        Jump("iniciar_bloque_1_s1")
-                    ]
-                    text "Iniciar Bloque 1 (S1)":
-                        align (0.5, 0.5)
-                        size 17
-                        bold True
-                        color "#ffffff"
-
-        # ---------------------------------------------------------------------
-        # TARJETA 3: BLOQUES FUTUROS (S2 A S13)
-        # ---------------------------------------------------------------------
-        # Tamaño: gx=40, gy=58 -> 400x580 px
-        frame:
-            xsize 400
-            ysize 580
-            background Solid("#0b0f19")
-            padding (25, 25)
-
-            vbox:
-                spacing 16
-                align (0.5, 0.0)
-
-                text "🔒 SESIONES 2 A 13":
-                    size 22
-                    bold True
-                    color "#64748b"
-                    xalign 0.5
-
-                text "Módulos de Afrontamiento":
-                    size 18
-                    bold True
-                    color "#94a3b8"
-                    xalign 0.5
-
-                add Solid("#1f2937", xsize=350, ysize=4) xalign 0.5
-
-                text "Sesiones avanzadas del programa:\n\n· S2: La ley del hielo\n· S3: Se ríen cuando te equivocas\n· S4: Rumores y mentiras\n· S5: Situaciones de acoso\n· S6 - S13: Prevención y Redes de Apoyo":
-                    size 14
-                    color "#64748b"
-                    justify True
-
-                null ysize 40
-
+                # -------------------------------------------------------------
+                # TARJETA 0: PRÓLOGO (S0)
+                # -------------------------------------------------------------
                 frame:
-                    xsize 320
-                    ysize 56
-                    background Solid("#1f2937")
-                    xalign 0.5
-                    text "Próximamente / Supervisado":
-                        align (0.5, 0.5)
-                        size 15
-                        color "#64748b"
+                    xsize 380
+                    ysize 670
+                    background Solid("#111827")
+                    padding (24, 22)
+
+                    vbox:
+                        spacing 14
+                        align (0.5, 0.0)
+
+                        text "🎮 PRÓLOGO":
+                            size 22
+                            bold True
+                            color "#38bdf8"
+                            xalign 0.5
+
+                        text "S0: Entrenamiento":
+                            size 17
+                            bold True
+                            color "#f1f5f9"
+                            xalign 0.5
+                            text_align 0.5
+
+                        add Solid("#1f2937", xsize=330, ysize=3) xalign 0.5
+
+                        text "Aprende a navegar en Point-and-Click sin teclado. Explora el patio, entra al aula y resuelve el dilema con David sobre la tarea de matemáticas.":
+                            size 14
+                            color "#cbd5e1"
+                            justify True
+
+                        vbox:
+                            spacing 5
+                            text "✦ Modos: Point-and-Click" size 13 color "#2dd4bf"
+                            text "✦ Decisión: Amigo David" size 13 color "#60a5fa"
+                            text "✦ Telemetría: Latencia" size 13 color "#a78bfa"
+
+                        null ysize 50
+
+                        button:
+                            xsize 330
+                            ysize 52
+                            xalign 0.5
+                            background Solid("#0284c7")
+                            hover_background Solid("#38bdf8")
+                            action [
+                                Hide("block_selector_screen"),
+                                Jump("iniciar_bloque_prologo_s0")
+                            ]
+                            text "Iniciar Prólogo (S0)":
+                                align (0.5, 0.5)
+                                size 16
+                                bold True
+                                color "#ffffff"
+
+                # -------------------------------------------------------------
+                # TARJETA 1: BLOQUE 1 (S1)
+                # -------------------------------------------------------------
+                frame:
+                    xsize 380
+                    ysize 670
+                    background Solid("#111827")
+                    padding (24, 22)
+
+                    vbox:
+                        spacing 14
+                        align (0.5, 0.0)
+
+                        text "🌱 SESIÓN 1":
+                            size 22
+                            bold True
+                            color "#10b981"
+                            xalign 0.5
+
+                        text "S1: Introducción":
+                            size 17
+                            bold True
+                            color "#f1f5f9"
+                            xalign 0.5
+                            text_align 0.5
+
+                        add Solid("#1f2937", xsize=330, ysize=3) xalign 0.5
+
+                        text "Bienvenida institucional con Geo, tarjeta de presentación, pizarrón de metas y acuerdos. Respiración 4x4 con Ygritte y urna de pensamientos.":
+                            size 14
+                            color "#cbd5e1"
+                            justify True
+
+                        vbox:
+                            spacing 5
+                            text "✦ Guía: Geo (3 Ejes)" size 13 color "#2dd4bf"
+                            text "✦ Regulación: 4x4 (Ygritte)" size 13 color "#a855f7"
+                            text "✦ Tarea: Urna de frases" size 13 color "#facc15"
+
+                        null ysize 50
+
+                        button:
+                            xsize 330
+                            ysize 52
+                            xalign 0.5
+                            background Solid("#059669")
+                            hover_background Solid("#10b981")
+                            action [
+                                Hide("block_selector_screen"),
+                                Jump("iniciar_bloque_1_s1")
+                            ]
+                            text "Iniciar Sesión 1":
+                                align (0.5, 0.5)
+                                size 16
+                                bold True
+                                color "#ffffff"
+
+                # -------------------------------------------------------------
+                # TARJETA 2: BLOQUE 2 (S2)
+                # -------------------------------------------------------------
+                frame:
+                    xsize 380
+                    ysize 670
+                    background Solid("#111827")
+                    padding (24, 22)
+
+                    vbox:
+                        spacing 14
+                        align (0.5, 0.0)
+
+                        text "☀️ SESIÓN 2":
+                            size 22
+                            bold True
+                            color "#f59e0b"
+                            xalign 0.5
+
+                        text "S2: Optimismo y Vida":
+                            size 17
+                            bold True
+                            color "#f1f5f9"
+                            xalign 0.5
+                            text_align 0.5
+
+                        add Solid("#1f2937", xsize=330, ysize=3) xalign 0.5
+
+                        text "Pausa de Relajación Progresiva (8 zonas musculares). Reconstruye tu Línea de Tiempo Positiva y detecta lo favorable con el Detector de Optimismo.":
+                            size 14
+                            color "#cbd5e1"
+                            justify True
+
+                        vbox:
+                            spacing 5
+                            text "✦ Relajación: 8 Músculos" size 13 color "#2dd4bf"
+                            text "✦ Hitos: Línea de Tiempo" size 13 color "#f59e0b"
+                            text "✦ Presente: Detector Diario" size 13 color "#38bdf8"
+
+                        null ysize 50
+
+                        button:
+                            xsize 330
+                            ysize 52
+                            xalign 0.5
+                            background Solid("#d97706")
+                            hover_background Solid("#f59e0b")
+                            action [
+                                Hide("block_selector_screen"),
+                                Jump("iniciar_bloque_2_s2")
+                            ]
+                            text "Iniciar Sesión 2":
+                                align (0.5, 0.5)
+                                size 16
+                                bold True
+                                color "#ffffff"
+
+                # -------------------------------------------------------------
+                # TARJETA 3: BLOQUE 3 (S3)
+                # -------------------------------------------------------------
+                frame:
+                    xsize 380
+                    ysize 670
+                    background Solid("#111827")
+                    padding (24, 22)
+
+                    vbox:
+                        spacing 14
+                        align (0.5, 0.0)
+
+                        text "🪞 SESIÓN 3":
+                            size 22
+                            bold True
+                            color "#a855f7"
+                            xalign 0.5
+
+                        text "S3: Autoaceptación":
+                            size 17
+                            bold True
+                            color "#f1f5f9"
+                            xalign 0.5
+                            text_align 0.5
+
+                        add Solid("#1f2937", xsize=330, ysize=3) xalign 0.5
+
+                        text "Conecta con tu valor en el reflejo del espejo luminoso. Guarda tus fortalezas en el cofre de cosas chidas y redacta 3 halagos personales.":
+                            size 14
+                            color "#cbd5e1"
+                            justify True
+
+                        vbox:
+                            spacing 5
+                            text "✦ Espejo: Reflejo Positivo" size 13 color "#a855f7"
+                            text "✦ Virtudes: Cofre Digital" size 13 color "#facc15"
+                            text "✦ Diálogo: 3 Halagos" size 13 color "#2dd4bf"
+
+                        null ysize 50
+
+                        button:
+                            xsize 330
+                            ysize 52
+                            xalign 0.5
+                            background Solid("#7c3aed")
+                            hover_background Solid("#a855f7")
+                            action [
+                                Hide("block_selector_screen"),
+                                Jump("iniciar_bloque_3_s3")
+                            ]
+                            text "Iniciar Sesión 3":
+                                align (0.5, 0.5)
+                                size 16
+                                bold True
+                                color "#ffffff"
+
+                # -------------------------------------------------------------
+                # TARJETA 4: BLOQUE 4 (S4)
+                # -------------------------------------------------------------
+                frame:
+                    xsize 380
+                    ysize 670
+                    background Solid("#111827")
+                    padding (24, 22)
+
+                    vbox:
+                        spacing 14
+                        align (0.5, 0.0)
+
+                        text "🎯 SESIÓN 4":
+                            size 22
+                            bold True
+                            color "#3b82f6"
+                            xalign 0.5
+
+                        text "S4: Mi Prioridad Hoy":
+                            size 17
+                            bold True
+                            color "#f1f5f9"
+                            xalign 0.5
+                            text_align 0.5
+
+                        add Solid("#1f2937", xsize=330, ysize=3) xalign 0.5
+
+                        text "Define tus metas a corto plazo en el Mapa Digital (Estudio, Salud, Familia, Pasatiempos). Diseña pasos concretos y supera posibles obstáculos.":
+                            size 14
+                            color "#cbd5e1"
+                            justify True
+
+                        vbox:
+                            spacing 5
+                            text "✦ Metas: 4 Categorías" size 13 color "#3b82f6"
+                            text "✦ Plan: Pasos Semanales" size 13 color "#10b981"
+                            text "✦ Obstáculos y Soluciones" size 13 color "#facc15"
+
+                        null ysize 50
+
+                        button:
+                            xsize 330
+                            ysize 52
+                            xalign 0.5
+                            background Solid("#2563eb")
+                            hover_background Solid("#3b82f6")
+                            action [
+                                Hide("block_selector_screen"),
+                                Jump("iniciar_bloque_4_s4")
+                            ]
+                            text "Iniciar Sesión 4":
+                                align (0.5, 0.5)
+                                size 16
+                                bold True
+                                color "#ffffff"
+
+                # -------------------------------------------------------------
+                # TARJETA 5: BLOQUE 5 (S5)
+                # -------------------------------------------------------------
+                frame:
+                    xsize 380
+                    ysize 670
+                    background Solid("#111827")
+                    padding (24, 22)
+
+                    vbox:
+                        spacing 14
+                        align (0.5, 0.0)
+
+                        text "🔄 SESIÓN 5":
+                            size 22
+                            bold True
+                            color "#14b8a6"
+                            xalign 0.5
+
+                        text "S5: Giro de 180 Grados":
+                            size 17
+                            bold True
+                            color "#f1f5f9"
+                            xalign 0.5
+                            text_align 0.5
+
+                        add Solid("#1f2937", xsize=330, ysize=3) xalign 0.5
+
+                        text "Aprende a transformar hábitos que no te ayudan (procrastinación, enojo, desvelo, aislamiento) en actitudes positivas y acciones concretas.":
+                            size 14
+                            color "#cbd5e1"
+                            justify True
+
+                        vbox:
+                            spacing 5
+                            text "✦ Dinámica: Giro 180°" size 13 color "#14b8a6"
+                            text "✦ Cambio: Acción Concreta" size 13 color "#facc15"
+                            text "✦ Resiliencia Personal" size 13 color "#38bdf8"
+
+                        null ysize 50
+
+                        button:
+                            xsize 330
+                            ysize 52
+                            xalign 0.5
+                            background Solid("#0d9488")
+                            hover_background Solid("#14b8a6")
+                            action [
+                                Hide("block_selector_screen"),
+                                Jump("iniciar_bloque_5_s5")
+                            ]
+                            text "Iniciar Sesión 5":
+                                align (0.5, 0.5)
+                                size 16
+                                bold True
+                                color "#ffffff"
+
+                # -------------------------------------------------------------
+                # TARJETA 6: BLOQUE 6 (S6)
+                # -------------------------------------------------------------
+                frame:
+                    xsize 380
+                    ysize 670
+                    background Solid("#111827")
+                    padding (24, 22)
+
+                    vbox:
+                        spacing 14
+                        align (0.5, 0.0)
+
+                        text "🎨 SESIÓN 6":
+                            size 22
+                            bold True
+                            color "#ec4899"
+                            xalign 0.5
+
+                        text "S6: Control Emocional":
+                            size 17
+                            bold True
+                            color "#f1f5f9"
+                            xalign 0.5
+                            text_align 0.5
+
+                        add Solid("#1f2937", xsize=330, ysize=3) xalign 0.5
+
+                        text "Entrenamiento Autógeno de calor reparador. Arma tu Kit de Recarga Emocional con tus gustos favoritos y evoca tu último recuerdo alegre.":
+                            size 14
+                            color "#cbd5e1"
+                            justify True
+
+                        vbox:
+                            spacing 5
+                            text "✦ Autógeno: Calor y Calma" size 13 color "#ec4899"
+                            text "✦ Kit: Recarga Emocional" size 13 color "#facc15"
+                            text "✦ Evocación: Memoria Feliz" size 13 color "#2dd4bf"
+
+                        null ysize 50
+
+                        button:
+                            xsize 330
+                            ysize 52
+                            xalign 0.5
+                            background Solid("#db2777")
+                            hover_background Solid("#ec4899")
+                            action [
+                                Hide("block_selector_screen"),
+                                Jump("iniciar_bloque_6_s6")
+                            ]
+                            text "Iniciar Sesión 6":
+                                align (0.5, 0.5)
+                                size 16
+                                bold True
+                                color "#ffffff"
 
     # 4. Pie de Pantalla: Botón Volver al Menú Principal
     button:

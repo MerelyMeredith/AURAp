@@ -49,6 +49,8 @@ init python:
     # 192x108 celdas (1920x1080 px)
     renpy.image("bg patio_escuela", Solid("#1e293b", xsize=1920, ysize=1080))
     renpy.image("bg consultorio", Solid("#0a0f1d", xsize=1920, ysize=1080))
+    renpy.image("bg jardin_relajacion", Solid("#064e3b", xsize=1920, ysize=1080))
+    renpy.image("bg entrada_escuela", Solid("#1e293b", xsize=1920, ysize=1080))
 
 ## Aula de Clases: Fondo dedicado para la exploración Point and Click (384x216 escalada 5x)
 image bg aula_clases_pointandclick:

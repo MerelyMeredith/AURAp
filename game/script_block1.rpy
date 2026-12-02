@@ -28,9 +28,10 @@ label iniciar_bloque_1_s1:
     # -------------------------------------------------------------------------
     # 1. BIENVENIDA INSTITUCIONAL POR GEO
     # -------------------------------------------------------------------------
-    scene bg consultorio with fade
-
+    scene bg entrada_escuela with fade
     narrator "AURA+ sube de nivel, cuida tu mente."
+
+    scene bg aula_clases with dissolve
 
     show geo sonriendo at grid_pos_center, anime_pop_in
     show anime_sparkles:
@@ -119,7 +120,8 @@ label iniciar_bloque_1_s1:
 
     hide geo with dissolve
 
-    # Entrada de Ygritte con salto anime y destellos
+    # Entrada de Ygritte en el entorno de relajación
+    scene bg jardin_relajacion with fade
     show ygritte energica at grid_pos_center, anime_hop
     show anime_sparkles:
         pos (580, 220)
@@ -155,6 +157,7 @@ label iniciar_bloque_1_s1:
     # -------------------------------------------------------------------------
     # 7. ACTIVIDAD 6: URNA DE PENSAMIENTOS POSITIVOS
     # -------------------------------------------------------------------------
+    scene bg aula_clases with dissolve
     show geo explicativo at grid_pos_center, anime_pop_in
     geo "Tu tarea de esta semana es la Urna de Pensamientos Positivos."
     geo "Escribe tres frases que te sean útiles para recordar aspectos valiosos de tu vida y tus fortalezas."
@@ -179,6 +182,9 @@ label iniciar_bloque_1_s1:
         narrator "El informe clínico de la Sesión 1 ha sido exportado exitosamente a Excel: [telemetria_ultimo_archivo_generado]"
 
     hide screen hud_boton_atras
+
+    # Pantalla de cierre institucional
+    call screen pantalla_cierre_bloque(1000, "AURA+ sube de nivel, cuida tu mente.")
 
     # Retorno al selector de bloques
     jump selector_bloques
